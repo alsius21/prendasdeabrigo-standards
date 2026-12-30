@@ -1,0 +1,50 @@
+{
+  "name": "@prendasdeabrigo/standards",
+  "version": "0.2.0",
+  "description": "Criteris de desenvolupament per a TypeScript, React i agents de codi",
+  "license": "UNLICENSED",
+  "author": "prendasdeabrigo",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alsius21/prendasdeabrigo-standards.git"
+  },
+  "bin": {
+    "standards": "./bin/standards.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "configs",
+    "skills",
+    "README.md"
+  ],
+  "type": "module",
+  "exports": {
+    "./react": "./lib/react.mjs",
+    "./oxlint.json": "./configs/oxlint.json",
+    "./oxfmt.json": "./configs/oxfmt.json",
+    "./tsconfig.json": "./configs/tsconfig.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node bin/standards.mjs check",
+    "format": "oxfmt --write .",
+    "lint": "oxlint -c configs/oxlint.json bin lib test && node bin/standards.mjs check --strict"
+  },
+  "dependencies": {
+    "ignore": "7.0.18",
+    "typescript": "6.0.3"
+  },
+  "devDependencies": {
+    "oxfmt": "0.73.0",
+    "oxlint": "1.88.0"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@11.18.0"
+}

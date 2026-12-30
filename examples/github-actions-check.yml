@@ -1,0 +1,17 @@
+name: Standards
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable && pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm test
+      - run: pnpm lint
+      - run: pnpm exec oxfmt --check -c configs/oxfmt.json bin lib test
+      - run: npm pack --dry-run
